@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+bin=${TRIM_APPDEST:?}/provider
+run=${TRIM_PKGTMP:?}
+mkdir -p "$run" "${TRIM_PKGVAR:?}"
+unset TRIM_API_TOKEN
+exec 9>"$run/provider.lock"
+flock -w 5 9
+running(){
+ [[ -s "$run/provider.pid" ]] && read -r pid <"$run/provider.pid" &&
+ [[ $pid =~ ^[1-9][0-9]*$ && /proc/$pid/exe -ef "$bin" ]]
+}
+case ${1:-} in
+ start)
+  if ! running; then
+   if [[ -S "$TRIM_APPDEST/app.sock" ]]; then unlink "$TRIM_APPDEST/app.sock"; fi
+   nohup "$bin" >"$run/provider.log" 2>&1 </dev/null 9>&- &
+   echo "$!" >"$run/provider.pid"
+   sleep .3
+   running || exit 1
+  fi;;
+ status) running || exit 3;;
+ stop)
+  if running; then
+   kill "$pid"
+   for ((i=0;i<50;i++));do running || break; sleep .1;done
+   if running;then exit 1;fi
+  fi
+  rm -f "$run/provider.pid";;
+ *) exit 2;;
+esac

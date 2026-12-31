@@ -1,0 +1,11 @@
+appname=fn-desktop-stream
+version=0.1.0-1
+display_name=肥牛串流
+desc=肥牛串流 · 肥牛桌面独立 Wayland 应用开发版
+platform=x86
+source=thirdparty
+maintainer=fn-desktop community
+ctl_stop=true
+checkport=false
+install_dep_apps=fn-desktop
+desktop_uidir=ui

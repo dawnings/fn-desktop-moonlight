@@ -1,0 +1,30 @@
+export component Stream inherits Window {
+ default-font-family:"Noto Sans CJK SC";
+ background:#081427;
+ in property <[string]> rows;
+ in property <int> selected;
+ in property <string> subtitle;
+ in property <string> heading;
+ in property <string> info;
+ in property <string> address;
+ in property <string> pin;
+ in property <bool> editing;
+ Rectangle {background:@linear-gradient(120deg,#0a1529,#122747,#211b42);}
+ Text{x:102px;y:76px;text:"肥牛串流";font-size:43px;font-weight:700;color:white;}
+ Text{x:1300px;y:85px;width:515px;horizontal-alignment:right;text:"Moonlight   /   Sunshine";font-size:29px;color:#b3cfea;}
+ Text{x:102px;y:204px;text:root.heading;font-size:68px;font-weight:700;color:#f9fbff;}
+ Text{x:103px;y:317px;text:root.subtitle;font-size:29px;color:#b8cde5;}
+ for t[i] in root.rows: Rectangle{
+   x:102px;y:405px+i*96px;width:840px;height:82px;border-radius:23px;
+   background:i==root.selected?#e4f6ff:#ffffff0c;
+   Text{x:32px;y:0;width:750px;height:82px;text:t;vertical-alignment:center;font-size:34px;font-weight:500;overflow:elide;color:i==root.selected?#122947:white;}
+ }
+ Rectangle{x:1020px;y:210px;width:790px;height:720px;border-radius:46px;background:#ffffff0c;border-width:2px;border-color:#ffffff22;
+   Rectangle{x:65px;y:72px;width:108px;height:80px;border-radius:15px;border-width:5px;border-color:#6cdefd;}
+   Rectangle{x:94px;y:169px;width:51px;height:5px;background:#6cdefd;border-radius:2px;}
+   Text{x:65px;y:230px;width:665px;font-size:44px;text:root.address;overflow:elide;font-weight:600;color:white;}
+   Text{x:65px;y:335px;width:653px;height:165px;text:root.info;wrap:word-wrap;vertical-alignment:top;font-size:32px;color:#c4d9f0;}
+   Text{x:65px;y:528px;text:root.pin;font-size:72px;font-weight:700;color:#78e1ff;}
+ }
+ Text{x:102px;y:979px;text:"上下选择      确定打开      返回上级      主页退出";font-size:29px;color:#a7bdda;}
+}

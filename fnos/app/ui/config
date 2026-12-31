@@ -1,0 +1,14 @@
+{
+  ".url": {
+    "fn-desktop-stream.main": {
+      "title": "肥牛串流",
+      "icon": "images/icon_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/fn-desktop-stream",
+      "gatewaySocket": "app.sock",
+      "url": "/app/fn-desktop-stream/",
+      "allUsers": false
+    }
+  }
+}

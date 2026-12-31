@@ -1,0 +1,12 @@
+[package]
+name="stream-ui"
+version="0.1.0"
+edition="2024"
+[dependencies]
+fn-shell={path="../../飞牛桌面/shell",features=["window"]}
+slint={version="=1.14.1",default-features=false,features=["std","compat-1-2","renderer-software","software-renderer-systemfonts"]}
+serde_json="1"
+image={version="0.25",default-features=false,features=["png"]}
+libc="0.2"
+rustix={version="1",features=["net"]}
+mdns-sd="0.17"

@@ -1,0 +1,10 @@
+[package]
+name="fn-desktop-stream"
+version="0.1.0"
+edition="2024"
+[dependencies]
+axum="0.8"
+rustix={version="1",features=["net"]}
+tokio={version="1",features=["full"]}
+serde_json="1"
+libc="0.2"
